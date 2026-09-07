@@ -4,7 +4,15 @@ using System.Text;
 
 namespace DALBL.BL
 {
-    internal class BaseEntity
+    public class BaseEntity
     {
+        private int ID { get; set; }
+
+        public BaseEntity() { }
+
+        public BaseEntity(int ID)
+        {
+            this.ID = ID;
+        }
     }
 }

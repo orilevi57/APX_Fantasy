@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DALBL.BL
+{
+    public class Circuit : BaseEntity
+    {
+        public string CircuitName { get; set; }
+        public string Location { get; set; }
+        public string Country { get; set; }
+        public int TotalLaps { get; set; }
+
+        public Circuit() { }
+
+        public Circuit(Circuit c)
+        {
+            CircuitName = c.CircuitName;
+            Location = c.Location;
+            Country = c.Country;
+            TotalLaps = c.TotalLaps;
+        }
+
+        public Circuit(int ID, string CircuitName, string Location, string Country, int TotalLaps):base(ID)
+        {
+            this.CircuitName = CircuitName;
+            this.Location = Location;
+            this.Country = Country;
+            this.TotalLaps = TotalLaps;
+        }
+
+        public Circuit(string CircuitName, string Location, string Country, int TotalLaps)
+        {
+            this.CircuitName = CircuitName;
+            this.Location = Location;
+            this.Country = Country;
+            this.TotalLaps = TotalLaps;
+        }
+    }
+}
