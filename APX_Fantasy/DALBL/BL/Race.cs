@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DALBL.BL
+namespace DALBL
 {
     public class Race : BaseEntity
     {

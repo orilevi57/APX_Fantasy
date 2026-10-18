@@ -1,0 +1,45 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DALBL
+{
+    public class FantasyTeamDriver : BaseEntity
+    {
+        public FantasyTeam TheFantasyTeam { get; set; }
+        public Driver TheDriver { get; set; } 
+        public int Bonus { get; set; }
+        public int BuyingPrice { get; set; }
+
+        public FantasyTeamDriver()
+        {
+        }
+
+        public FantasyTeamDriver(FantasyTeamDriver other) : base(other.ID)
+        {
+            if (other != null)
+            {
+                this.TheFantasyTeam = other.TheFantasyTeam;
+                this.TheDriver = other.TheDriver;
+                this.Bonus = other.Bonus;
+                this.BuyingPrice = other.BuyingPrice;
+            }
+        }
+
+        public FantasyTeamDriver(int id, FantasyTeam theFantasyTeam, Driver theDriver, int bonus, int buyingPrice) : base(id)
+        {
+            this.TheFantasyTeam = theFantasyTeam;
+            this.TheDriver = theDriver;
+            this.Bonus = bonus;
+            this.BuyingPrice = buyingPrice;
+        }
+
+        public FantasyTeamDriver(FantasyTeam theFantasyTeam, Driver theDriver, int bonus, int buyingPrice)
+        {
+            this.TheFantasyTeam = theFantasyTeam;
+            this.TheDriver = theDriver;
+            this.Bonus = bonus;
+            this.BuyingPrice = buyingPrice;
+        }
+    }
+}
