@@ -13,7 +13,7 @@ namespace DALBL.BL
 
         public Circuit() { }
 
-        public Circuit(Circuit c)
+        public Circuit(Circuit c) : base(c.ID)
         {
             CircuitName = c.CircuitName;
             Location = c.Location;

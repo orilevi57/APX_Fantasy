@@ -6,7 +6,7 @@ namespace DALBL.BL
 {
     public class BaseEntity
     {
-        private int ID { get; set; }
+        public int ID { get; set; }
 
         public BaseEntity() { }
 

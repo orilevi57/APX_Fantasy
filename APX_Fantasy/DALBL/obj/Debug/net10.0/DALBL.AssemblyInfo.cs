@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DALBL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0ad8164b86a51b591856cb79499034f912818c9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dac5275de6209182d97272235168dfed185ac2ca")]
 [assembly: System.Reflection.AssemblyProductAttribute("DALBL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DALBL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

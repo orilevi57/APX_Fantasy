@@ -13,7 +13,7 @@ namespace DALBL.BL
 
         public Race() { }
 
-        public Race(Race r)
+        public Race(Race r) : base(r.ID)
         {
             CircuitID = new Circuit(r.CircuitID);
             RaceName = r.RaceName;

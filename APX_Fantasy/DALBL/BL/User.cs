@@ -12,7 +12,7 @@ namespace DALBL.BL
 
         public User() { }
 
-        public User(User user)
+        public User(User user) : base(user.ID)
         {
             UserName = user.UserName;
             PassWord = user.PassWord;

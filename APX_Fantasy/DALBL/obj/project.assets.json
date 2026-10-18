@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\USER\\source\\repos\\APX_Fantasy\\APX_Fantasy\\DALBL\\DALBL.csproj",
+      "projectUniqueName": "D:\\Ori Levi\\APX_Fantasy\\DALBL\\DALBL.csproj",
       "projectName": "DALBL",
-      "projectPath": "C:\\Users\\USER\\source\\repos\\APX_Fantasy\\APX_Fantasy\\DALBL\\DALBL.csproj",
+      "projectPath": "D:\\Ori Levi\\APX_Fantasy\\DALBL\\DALBL.csproj",
       "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\USER\\source\\repos\\APX_Fantasy\\APX_Fantasy\\DALBL\\obj\\",
+      "outputPath": "D:\\Ori Levi\\APX_Fantasy\\DALBL\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
