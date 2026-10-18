@@ -12,6 +12,7 @@ namespace DALBL
         public int PointsEarned { get; set; }
         public bool FastestLap { get; set; }
 
+
         public RaceResult()
         {
         }
