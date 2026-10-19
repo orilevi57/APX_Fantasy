@@ -11,9 +11,11 @@ namespace DALBL
         public string Country { get; set; }
         public Constructor TheConstructor { get; set; } 
         public int DriverNumber { get; set; }
+        public RaceResultLst Results { get; set; }
 
         public Driver()
         {
+            this.Results = new RaceResultLst();
         }
 
         public Driver(Driver other) : base(other.ID)

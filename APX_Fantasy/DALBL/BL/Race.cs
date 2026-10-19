@@ -10,8 +10,11 @@ namespace DALBL
         public string RaceName {  get; set; }
         public DateTime RaceDate { get; set; }
         public string Weather {  get; set; }
-
-        public Race() { }
+        public RaceResultLst Results { get; set; }
+        public Race()
+        { 
+            this.Results = new RaceResultLst();
+        }
 
         public Race(Race r) : base(r.ID)
         {

@@ -12,7 +12,10 @@ namespace DALBL
         public int TotalLaps { get; set; }
         public RaceLst Races { get; set; }
 
-        public Circuit() { }
+        public Circuit() 
+        { 
+            this.Races = new RaceLst();
+        }
 
         public Circuit(Circuit c) : base(c.ID)
         {

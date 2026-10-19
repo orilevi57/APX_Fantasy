@@ -10,9 +10,11 @@ namespace DALBL
         public Constructor TheConstructor { get; set; } 
         public int BuyingPrice { get; set; }
         public int Bonus { get; set; }
+        public ConstructorLst Constructors { get; set; }
 
         public FantasyTeamConstructor()
         {
+            this.Constructors = new ConstructorLst();
         }
 
         public FantasyTeamConstructor(FantasyTeamConstructor other) : base(other.ID)

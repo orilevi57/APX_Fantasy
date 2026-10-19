@@ -10,9 +10,13 @@ namespace DALBL
         public string TeamName { get; set; }
         public int TotalPoints { get; set; }
         public int Budget { get; set; }
+        public FantasyTeamDriverLst Drivers { get; set; }
+        public FantasyTeamConstructorLst Constructors { get; set; }
 
         public FantasyTeam()
         {
+            this.Drivers = new FantasyTeamDriverLst();
+            this.Constructors = new FantasyTeamConstructorLst();
         }
 
         public FantasyTeam(FantasyTeam other) : base(other.ID)

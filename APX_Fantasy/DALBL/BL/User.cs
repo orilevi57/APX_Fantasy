@@ -9,8 +9,12 @@ namespace DALBL
         public string UserName { get; set; }
         public string PassWord { get; set; }
         public string Email { get; set; }
+        public FantasyTeamLst teams { get; set; }
 
-        public User() { }
+        public User() 
+        {
+            this.teams = new FantasyTeamLst();
+        }
 
         public User(User user) : base(user.ID)
         {

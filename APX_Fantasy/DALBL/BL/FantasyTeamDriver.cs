@@ -10,9 +10,10 @@ namespace DALBL
         public Driver TheDriver { get; set; } 
         public int Bonus { get; set; }
         public int BuyingPrice { get; set; }
-
+        public DriverLst Drivers { get; set; }
         public FantasyTeamDriver()
         {
+            this.Drivers = new DriverLst();
         }
 
         public FantasyTeamDriver(FantasyTeamDriver other) : base(other.ID)
