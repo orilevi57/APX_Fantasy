@@ -9,7 +9,7 @@ namespace DALBL
         public string CircuitName { get; set; }
         public string Location { get; set; }
         public string Country { get; set; }
-        public int TotalLaps { get; set; }
+        public string TotalLaps { get; set; }
         public RaceLst Races { get; set; }
 
         public Circuit() 

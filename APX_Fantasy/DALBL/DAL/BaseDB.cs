@@ -22,7 +22,7 @@ namespace DALBL
             DbCommand.Connection = DbConnection;
         }
 
-        public abstract BaseEntity NewEntity();
+        protected abstract BaseEntity NewEntity();
         protected abstract BaseEntity CreateModel(BaseEntity entity);
         protected List<BaseEntity> Select()
         {
