@@ -27,6 +27,7 @@ namespace DALBL
                 this.Country = other.Country;
                 this.TheConstructor = other.TheConstructor;
                 this.DriverNumber = other.DriverNumber;
+                this.Results = new RaceResultLst();
             }
         }
 
@@ -37,6 +38,7 @@ namespace DALBL
             this.Country = country;
             this.TheConstructor = theConstructor;
             this.DriverNumber = driverNumber;
+            this.Results = new RaceResultLst();
         }
 
         public Driver(string firstName, string lastName, string country, Constructor theConstructor, int driverNumber)
@@ -46,6 +48,7 @@ namespace DALBL
             this.Country = country;
             this.TheConstructor = theConstructor;
             this.DriverNumber = driverNumber;
+            this.Results = new RaceResultLst();
         }
     }
 }

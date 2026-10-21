@@ -21,6 +21,7 @@ namespace DALBL
             UserName = user.UserName;
             PassWord = user.PassWord;
             Email = user.Email;
+            this.teams = new FantasyTeamLst();
         }
 
         public User (int ID, string UserName, string PassWord, string Email):base(ID)
@@ -28,6 +29,7 @@ namespace DALBL
             this.UserName = UserName;
             this.PassWord = PassWord;
             this.Email = Email;
+            this.teams = new FantasyTeamLst();
         }
 
         public User(string UserName, string PassWord, string Email)
@@ -35,6 +37,7 @@ namespace DALBL
             this.UserName = UserName;
             this.PassWord = PassWord;
             this.Email = Email;
+            this.teams = new FantasyTeamLst();
         }
     }
 }

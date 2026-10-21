@@ -23,6 +23,7 @@ namespace DALBL
             Location = c.Location;
             Country = c.Country;
             TotalLaps = c.TotalLaps;
+            this.Races = new RaceLst();
         }
 
         public Circuit(int ID, string CircuitName, string Location, string Country, int TotalLaps):base(ID)
@@ -31,6 +32,7 @@ namespace DALBL
             this.Location = Location;
             this.Country = Country;
             this.TotalLaps = TotalLaps;
+            this.Races = new RaceLst();
         }
 
         public Circuit(string CircuitName, string Location, string Country, int TotalLaps)
@@ -39,6 +41,7 @@ namespace DALBL
             this.Location = Location;
             this.Country = Country;
             this.TotalLaps = TotalLaps;
+            this.Races = new RaceLst();
         }
     }
 }

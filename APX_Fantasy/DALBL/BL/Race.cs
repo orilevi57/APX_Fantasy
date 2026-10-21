@@ -22,6 +22,7 @@ namespace DALBL
             RaceName = r.RaceName;
             RaceDate = r.RaceDate;
             Weather = r.Weather;
+            this.Results = new RaceResultLst();
         }
 
         public Race(int ID, Circuit CircuitID,  string RaceName, DateTime RaceDate, string  Weather):base(ID)
@@ -30,6 +31,7 @@ namespace DALBL
             this.RaceName = RaceName;
             this.RaceDate = RaceDate;
             this.Weather = Weather;
+            this.Results = new RaceResultLst();
         }
 
         public Race(Circuit CircuitID, string RaceName, DateTime RaceDate, string Weather)
@@ -38,6 +40,7 @@ namespace DALBL
             this.RaceName = RaceName;
             this.RaceDate = RaceDate;
             this.Weather = Weather;
+            this.Results = new RaceResultLst();
         }
     }
 }

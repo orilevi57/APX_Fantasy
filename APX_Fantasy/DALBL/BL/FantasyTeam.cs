@@ -27,6 +27,8 @@ namespace DALBL
                 this.TeamName = other.TeamName;
                 this.TotalPoints = other.TotalPoints;
                 this.Budget = other.Budget;
+                this.Drivers = new FantasyTeamDriverLst();
+                this.Constructors = new FantasyTeamConstructorLst();
             }
         }
 
@@ -36,6 +38,8 @@ namespace DALBL
             this.TeamName = teamName;
             this.TotalPoints = totalPoints;
             this.Budget = budget;
+            this.Drivers = new FantasyTeamDriverLst();
+            this.Constructors = new FantasyTeamConstructorLst();
         }
 
         public FantasyTeam(User theUser, string teamName, int totalPoints, int budget)
@@ -44,6 +48,8 @@ namespace DALBL
             this.TeamName = teamName;
             this.TotalPoints = totalPoints;
             this.Budget = budget;
+            this.Drivers = new FantasyTeamDriverLst();
+            this.Constructors = new FantasyTeamConstructorLst();
         }
     }
 }

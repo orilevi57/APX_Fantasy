@@ -24,6 +24,7 @@ namespace DALBL
                 this.TheDriver = other.TheDriver;
                 this.Bonus = other.Bonus;
                 this.BuyingPrice = other.BuyingPrice;
+                this.Drivers = new DriverLst();
             }
         }
 
@@ -33,6 +34,7 @@ namespace DALBL
             this.TheDriver = theDriver;
             this.Bonus = bonus;
             this.BuyingPrice = buyingPrice;
+            this.Drivers = new DriverLst();
         }
 
         public FantasyTeamDriver(FantasyTeam theFantasyTeam, Driver theDriver, int bonus, int buyingPrice)
@@ -41,6 +43,7 @@ namespace DALBL
             this.TheDriver = theDriver;
             this.Bonus = bonus;
             this.BuyingPrice = buyingPrice;
+            this.Drivers = new DriverLst();
         }
     }
 }

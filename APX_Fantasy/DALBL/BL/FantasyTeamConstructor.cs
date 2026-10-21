@@ -25,6 +25,7 @@ namespace DALBL
                 this.TheConstructor = other.TheConstructor;
                 this.BuyingPrice = other.BuyingPrice;
                 this.Bonus = other.Bonus;
+                this.Constructors = new ConstructorLst();
             }
         }
 
@@ -34,6 +35,7 @@ namespace DALBL
             this.TheConstructor = theConstructor;
             this.BuyingPrice = buyingPrice;
             this.Bonus = bonus;
+            this.Constructors = new ConstructorLst();
         }
 
         public FantasyTeamConstructor(FantasyTeam theFantasyTeam, Constructor theConstructor, int buyingPrice, int bonus)
@@ -42,6 +44,7 @@ namespace DALBL
             this.TheConstructor = theConstructor;
             this.BuyingPrice = buyingPrice;
             this.Bonus = bonus;
+            this.Constructors = new ConstructorLst();
         }
     }
 }
