@@ -41,5 +41,30 @@ namespace DALBL
 
             return null;
         }
+        public int Insert(Circuit circuit)
+        {
+            string sql = $"INSERT INTO CircuitTBL (CircuitName, Location, Country, TotalLaps) " +
+                         $"VALUES ('{circuit.CircuitName}', '{circuit.Location}', '{circuit.Country}', '{circuit.TotalLaps}')";
+            int records = SaveChanges(sql);
+            circuit.ID = lastId;
+            return records;
+        }
+
+        public int Update(Circuit circuit)
+        {
+            string sql = $"UPDATE CircuitTBL SET " +
+                         $"CircuitName = '{circuit.CircuitName}', " +
+                         $"Location = '{circuit.Location}', " +
+                         $"Country = '{circuit.Country}', " +
+                         $"TotalLaps = '{circuit.TotalLaps}' " +
+                         $"WHERE CircuitID = {circuit.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(Circuit circuit)
+        {
+            string sql = $"DELETE FROM CircuitTBL WHERE CircuitID = {circuit.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

@@ -62,5 +62,30 @@ namespace DALBL
             FantasyTeamDriverLst lst = new FantasyTeamDriverLst(Select());
             return lst;
         }
+        public int Insert(FantasyTeamDriver ftd)
+        {
+            string sql = $"INSERT INTO FantasyTeamDrivers (FantasyTeamID, DriveID, Bonus, BuyingPrice) " +
+                         $"VALUES ({ftd.TheFantasyTeam.ID}, {ftd.TheDriver.ID}, {ftd.Bonus}, {ftd.BuyingPrice})";
+            int records = SaveChanges(sql);
+            ftd.ID = lastId;
+            return records;
+        }
+
+        public int Update(FantasyTeamDriver ftd)
+        {
+            string sql = $"UPDATE FantasyTeamDrivers SET " +
+                         $"FantasyTeamID = {ftd.TheFantasyTeam.ID}, " +
+                         $"DriveID = {ftd.TheDriver.ID}, " +
+                         $"Bonus = {ftd.Bonus}, " +
+                         $"BuyingPrice = {ftd.BuyingPrice} " +
+                         $"WHERE FantasyDriverID = {ftd.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(FantasyTeamDriver ftd)
+        {
+            string sql = $"DELETE FROM FantasyTeamDrivers WHERE FantasyDriverID = {ftd.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

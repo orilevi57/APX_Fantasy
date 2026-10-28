@@ -45,5 +45,30 @@ namespace DALBL
 
             return null;
         }
+        public int Insert(Constructor constructor)
+        {
+            string sql = $"INSERT INTO ConstructorTBL (ConstractorName, Country, Price, TotalPoints) " +
+                         $"VALUES ('{constructor.ConstructorName}', '{constructor.Country}', {constructor.Price}, {constructor.TotalPoints})";
+            int records = SaveChanges(sql);
+            constructor.ID = lastId;
+            return records;
+        }
+
+        public int Update(Constructor constructor)
+        {
+            string sql = $"UPDATE ConstructorTBL SET " +
+                         $"ConstractorName = '{constructor.ConstructorName}', " +
+                         $"Country = '{constructor.Country}', " +
+                         $"Price = {constructor.Price}, " +
+                         $"TotalPoints = {constructor.TotalPoints} " +
+                         $"WHERE ConstructorID = {constructor.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(Constructor constructor)
+        {
+            string sql = $"DELETE FROM ConstructorTBL WHERE ConstructorID = {constructor.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

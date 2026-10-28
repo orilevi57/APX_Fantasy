@@ -60,5 +60,31 @@ namespace DALBL
             DriverLst lst = new DriverLst(Select());
             return lst;
         }
+        public int Insert(Driver driver)
+        {
+            string sql = $"INSERT INTO DriverTBL (FirstName, LastName, Country, TeamID, DriverNumber) " +
+                         $"VALUES ('{driver.FirstName}', '{driver.LastName}', '{driver.Country}', {driver.TheConstructor.ID}, {driver.DriverNumber})";
+            int records = SaveChanges(sql);
+            driver.ID = lastId;
+            return records;
+        }
+
+        public int Update(Driver driver)
+        {
+            string sql = $"UPDATE DriverTBL SET " +
+                         $"FirstName = '{driver.FirstName}', " +
+                         $"LastName = '{driver.LastName}', " +
+                         $"Country = '{driver.Country}', " +
+                         $"TeamID = {driver.TheConstructor.ID}, " +
+                         $"DriverNumber = {driver.DriverNumber} " +
+                         $"WHERE DriverID = {driver.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(Driver driver)
+        {
+            string sql = $"DELETE FROM DriverTBL WHERE DriverID = {driver.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

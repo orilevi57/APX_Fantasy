@@ -59,5 +59,30 @@ namespace DALBL
             FantasyTeamLst lst = new FantasyTeamLst(Select());
             return lst;
         }
+        public int Insert(FantasyTeam team)
+        {
+            string sql = $"INSERT INTO FantasyTeamTBL (UserID, TeamName, TotalPoints, Budget) " +
+                         $"VALUES ({team.TheUser.ID}, '{team.TeamName}', {team.TotalPoints}, {team.Budget})";
+            int records = SaveChanges(sql);
+            team.ID = lastId;
+            return records;
+        }
+
+        public int Update(FantasyTeam team)
+        {
+            string sql = $"UPDATE FantasyTeamTBL SET " +
+                         $"UserID = {team.TheUser.ID}, " +
+                         $"TeamName = '{team.TeamName}', " +
+                         $"TotalPoints = {team.TotalPoints}, " +
+                         $"Budget = {team.Budget} " +
+                         $"WHERE TeamID = {team.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(FantasyTeam team)
+        {
+            string sql = $"DELETE FROM FantasyTeamTBL WHERE TeamID = {team.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

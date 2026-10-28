@@ -62,5 +62,30 @@ namespace DALBL
             FantasyTeamConstructorLst lst = new FantasyTeamConstructorLst(Select());
             return lst;
         }
+        public int Insert(FantasyTeamConstructor ftc)
+        {
+            string sql = $"INSERT INTO FantasyTeamConstructors (FantasyTeamID, ConstructorID, BuyingPrice, Bonus) " +
+                         $"VALUES ({ftc.TheFantasyTeam.ID}, {ftc.TheConstructor.ID}, {ftc.BuyingPrice}, {ftc.Bonus})";
+            int records = SaveChanges(sql);
+            ftc.ID = lastId;
+            return records;
+        }
+
+        public int Update(FantasyTeamConstructor ftc)
+        {
+            string sql = $"UPDATE FantasyTeamConstructors SET " +
+                         $"FantasyTeamID = {ftc.TheFantasyTeam.ID}, " +
+                         $"ConstructorID = {ftc.TheConstructor.ID}, " +
+                         $"BuyingPrice = {ftc.BuyingPrice}, " +
+                         $"Bonus = {ftc.Bonus} " +
+                         $"WHERE FantasyConstructorID = {ftc.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(FantasyTeamConstructor ftc)
+        {
+            string sql = $"DELETE FROM FantasyTeamConstructors WHERE FantasyConstructorID = {ftc.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

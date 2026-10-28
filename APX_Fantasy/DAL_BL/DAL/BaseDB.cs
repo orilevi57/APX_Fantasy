@@ -12,6 +12,7 @@ namespace DALBL
         protected OleDbConnection DbConnection;
         protected OleDbCommand DbCommand;
         protected OleDbDataReader DbDataReader;
+        protected int lastId;
 
         public BaseDB()
         {
@@ -82,6 +83,38 @@ namespace DALBL
             }
 
             return dt;
+        }
+        protected int SaveChanges(string sql)
+        {
+            // משתנה עבור מספר הרשומות שעודכנו
+            int records = 0;
+
+            try
+            {
+                DbCommand.CommandText = sql;
+                DbConnection.Open(); // פתיחת חיבור לבסיס הנתונים
+                records = DbCommand.ExecuteNonQuery(); // הפעלת השאילתא מול בסיס הנתונים
+
+                // שליפה של המזהה האוטומטי שנוצר במקרה של הוספת רשומה ושמירתו בתכונה הרלוונטית
+                DbCommand.CommandText = "SELECT @@Identity";
+                var id = DbCommand.ExecuteScalar();
+                if (id != null && id != DBNull.Value)
+                {
+                    lastId = int.Parse(id.ToString());
+                }
+            }
+            catch (Exception e) // במקרה של חריגה - דיווח על הבעיה
+            {
+                System.Diagnostics.Debug.WriteLine(e.Message + "\nSQL: " + DbCommand.CommandText);
+            }
+            finally // יבוצע תמיד
+            {
+                // סגירת החיבור למסד הנתונים
+                if (DbConnection.State == ConnectionState.Open)
+                    DbConnection.Close();
+            }
+
+            return records; // החזרת כמות הרשומות שטופלו
         }
     }
 }

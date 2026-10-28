@@ -59,5 +59,29 @@ namespace DALBL
 
             return null;
         }
+        public int Insert(User user)
+        {
+            string sql = $"INSERT INTO UserTBL (UserName, [PassWord], Email) " +
+                         $"VALUES ('{user.UserName}', '{user.PassWord}', '{user.Email}')";
+            int records = SaveChanges(sql);
+            user.ID = lastId;
+            return records;
+        }
+
+        public int Update(User user)
+        {
+            string sql = $"UPDATE UserTBL SET " +
+                         $"UserName = '{user.UserName}', " +
+                         $"[PassWord] = '{user.PassWord}', " +
+                         $"Email = '{user.Email}' " +
+                         $"WHERE UserID = {user.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(User user)
+        {
+            string sql = $"DELETE FROM UserTBL WHERE UserID = {user.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

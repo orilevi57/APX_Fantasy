@@ -59,5 +59,30 @@ namespace DALBL
             RaceLst lst = new RaceLst(Select());
             return lst;
         }
+        public int Insert(Race race)
+        {
+            string sql = $"INSERT INTO RaceTBL (CircuitID, RaceName, RaceDate, Weather) " +
+                         $"VALUES ({race.CircuitID.ID}, '{race.RaceName}', #{race.RaceDate:yyyy-MM-dd HH:mm:ss}#, '{race.Weather}')";
+            int records = SaveChanges(sql);
+            race.ID = lastId;
+            return records;
+        }
+
+        public int Update(Race race)
+        {
+            string sql = $"UPDATE RaceTBL SET " +
+                         $"CircuitID = {race.CircuitID.ID}, " +
+                         $"RaceName = '{race.RaceName}', " +
+                         $"RaceDate = #{race.RaceDate:yyyy-MM-dd HH:mm:ss}#, " +
+                         $"Weather = '{race.Weather}' " +
+                         $"WHERE RaceID = {race.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(Race race)
+        {
+            string sql = $"DELETE FROM RaceTBL WHERE RaceID = {race.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

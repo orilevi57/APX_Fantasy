@@ -74,5 +74,31 @@ namespace DALBL
             RaceResultLst lst = new RaceResultLst(Select());
             return lst;
         }
+        public int Insert(RaceResult result)
+        {
+            string sql = $"INSERT INTO RaceResultTBL (RaceID, DriverID, [Position], PointsEarned, FastestLap) " +
+                         $"VALUES ({result.TheRace.ID}, {result.TheDriver.ID}, {result.Position}, {result.PointsEarned}, {result.FastestLap})";
+            int records = SaveChanges(sql);
+            result.ID = lastId;
+            return records;
+        }
+
+        public int Update(RaceResult result)
+        {
+            string sql = $"UPDATE RaceResultTBL SET " +
+                         $"RaceID = {result.TheRace.ID}, " +
+                         $"DriverID = {result.TheDriver.ID}, " +
+                         $"[Position] = {result.Position}, " +
+                         $"PointsEarned = {result.PointsEarned}, " +
+                         $"FastestLap = {result.FastestLap} " +
+                         $"WHERE ResultID = {result.ID}";
+            return SaveChanges(sql);
+        }
+
+        public int Delete(RaceResult result)
+        {
+            string sql = $"DELETE FROM RaceResultTBL WHERE ResultID = {result.ID}";
+            return SaveChanges(sql);
+        }
     }
 }
