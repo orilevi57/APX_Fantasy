@@ -1,0 +1,4 @@
+Y:\רחלי\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.AssemblyReference.cache
+Y:\רחלי\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.CoreCompileInputs.cache
+D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.AssemblyReference.cache
+D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.CoreCompileInputs.cache

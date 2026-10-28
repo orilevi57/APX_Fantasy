@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DALBL
+{
+    public class BaseEntity
+    {
+        public int ID { get; set; }
+
+        public BaseEntity() { }
+
+        public BaseEntity(int ID)
+        {
+            this.ID = ID;
+        }
+    }
+}
