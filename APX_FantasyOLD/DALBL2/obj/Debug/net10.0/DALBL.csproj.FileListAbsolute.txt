@@ -1,6 +1,0 @@
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.csproj.AssemblyReference.cache
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.GeneratedMSBuildEditorConfig.editorconfig
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.AssemblyInfoInputs.cache
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.AssemblyInfo.cs
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.csproj.CoreCompileInputs.cache
-D:\Ori Levi\APX_Fantasy\DALBL\obj\Debug\net10.0\DALBL.sourcelink.json
