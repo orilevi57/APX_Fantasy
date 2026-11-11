@@ -78,10 +78,6 @@ namespace DALBL
             return SaveChanges(sql);
         }
 
-        public int Delete(User user)
-        {
-            string sql = $"DELETE FROM UserTBL WHERE UserID = {user.ID}";
-            return SaveChanges(sql);
-        }
+
     }
 }

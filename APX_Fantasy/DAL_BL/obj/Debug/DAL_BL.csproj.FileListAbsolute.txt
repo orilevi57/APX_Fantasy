@@ -2,3 +2,8 @@ Y:\רחלי\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.AssemblyReference.cache
 Y:\רחלי\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.CoreCompileInputs.cache
 D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.AssemblyReference.cache
 D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.csproj.CoreCompileInputs.cache
+D:\Ori Levi\APX_Fantasy\DAL_BL\bin\Debug\DAL\App_Data\ApxDB.accdb
+D:\Ori Levi\APX_Fantasy\DAL_BL\bin\Debug\DAL_BL.dll
+D:\Ori Levi\APX_Fantasy\DAL_BL\bin\Debug\DAL_BL.pdb
+D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.dll
+D:\Ori Levi\APX_Fantasy\DAL_BL\obj\Debug\DAL_BL.pdb
