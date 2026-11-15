@@ -16,7 +16,8 @@ namespace DALBL
 
         public BaseDB()
         {
-            connString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=D:\Ori Levi\APX_Fantasy\DALBL\DAL\App_Data\ApxDB.accdb";
+            //connString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=D:\Ori Levi\APX_Fantasy\DAL_BL\DAL\App_Data\ApxDB.accdb";
+            connString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ori\source\repos\APX_Fantasy\APX_Fantasy\DAL_BL\DAL\App_Data\ApxDB.accdb";
             DbConnection = new OleDbConnection(connString);
             DbCommand = new OleDbCommand();
             DbCommand.Connection = DbConnection;
