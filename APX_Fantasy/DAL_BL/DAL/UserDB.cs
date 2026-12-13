@@ -21,6 +21,10 @@ namespace DALBL
             user.UserName = DbDataReader["UserName"].ToString();
             user.PassWord = DbDataReader["PassWord"].ToString();
             user.Email = DbDataReader["Email"].ToString();
+            user.FirstName = DbDataReader["FirstName"].ToString();
+            user.LastName = DbDataReader["LastName"].ToString();
+            user.ProfilePicture = DbDataReader["ProfilePicture"].ToString();
+            user.Gender = DbDataReader["Gender"].ToString();
 
             return user;
         }
@@ -59,10 +63,11 @@ namespace DALBL
 
             return null;
         }
+
         public int Insert(User user)
         {
-            string sql = $"INSERT INTO UserTBL (UserName, [PassWord], Email) " +
-                         $"VALUES ('{user.UserName}', '{user.PassWord}', '{user.Email}')";
+            string sql = $"INSERT INTO UserTBL (UserName, [PassWord], Email, FirstName, LastName, ProfilePicture, Gender) " +
+                         $"VALUES ('{user.UserName}', '{user.PassWord}', '{user.Email}', '{user.FirstName}', '{user.LastName}', '{user.ProfilePicture}', '{user.Gender}')";
             int records = SaveChanges(sql);
             user.ID = lastId;
             return records;
@@ -73,11 +78,19 @@ namespace DALBL
             string sql = $"UPDATE UserTBL SET " +
                          $"UserName = '{user.UserName}', " +
                          $"[PassWord] = '{user.PassWord}', " +
-                         $"Email = '{user.Email}' " +
+                         $"Email = '{user.Email}', " +
+                         $"FirstName = '{user.FirstName}', " +
+                         $"LastName = '{user.LastName}', " +
+                         $"ProfilePicture = '{user.ProfilePicture}', " +
+                         $"Gender = '{user.Gender}' " +
                          $"WHERE UserID = {user.ID}";
             return SaveChanges(sql);
         }
 
-
+        public int Delete(User user)
+        {
+            string sql = $"DELETE FROM UserTBL WHERE UserID = {user.ID}";
+            return SaveChanges(sql);
+        }
     }
 }

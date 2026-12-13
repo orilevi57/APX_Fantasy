@@ -68,7 +68,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Login.aspx" />
-<<<<<<< HEAD
+ HEAD
 =======
     <Content Include="StyleSheet.css" />
 >>>>>>> e1f151e515b1588cddb148b46ca50e7eb0aa9abf
@@ -82,7 +82,7 @@
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
-<<<<<<< HEAD
+ HEAD
 =======
     <Compile Include="MasterPage.Master.cs">
       <DependentUpon>MasterPage.Master</DependentUpon>

@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="APX_Fantasy/APX_Fantasy.csproj" Id="e78d018c-75ea-4861-a525-b43890853d56" />
-  <Project Path="DALBL/DALBL.csproj" />
   <Project Path="DAL_BL/DAL_BL.csproj" Id="23900aab-5769-4a7d-9f74-309018410d82" />
+  <Project Path="UI/UI.csproj" Id="289b0bfc-4788-49ff-b4de-efebfeab7943" />
 </Solution>

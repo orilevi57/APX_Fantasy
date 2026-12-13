@@ -1,0 +1,41 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="UI.Site1" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - APX F1 Fantasy</title>
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="f1-navbar">
+            <a href="Default.aspx" class="f1-logo">APX FANTASY</a>
+
+<nav class="f1-nav-links">
+    <asp:HyperLink ID="hlHome" runat="server" NavigateUrl="~/Default.aspx" Text="Home"></asp:HyperLink>
+    
+<asp:Panel ID="pnlGuest" runat="server" style="display:flex; gap:12px; align-items:center;">
+    <asp:HyperLink ID="hlLogin" runat="server" NavigateUrl="~/Login.aspx" Text="Login" CssClass="btn-f1-outline"></asp:HyperLink>
+    <asp:HyperLink ID="hlRegister" runat="server" NavigateUrl="~/Register.aspx" Text="Register" CssClass="btn-f1-outline"></asp:HyperLink>
+</asp:Panel>
+
+    <asp:Panel ID="pnlLoggedIn" runat="server" Visible="false" style="display:flex; gap:18px; align-items:center;">
+        <asp:HyperLink ID="hlMyTeam" runat="server" NavigateUrl="~/MyTeam.aspx" Text="My Team"></asp:HyperLink>
+        <a href="Profile.aspx" class="f1-profile-link" title="Personal Profile">
+            <asp:Image ID="imgNavProfile" runat="server" CssClass="f1-nav-avatar" AlternateText="Profile" />
+        </a>
+    </asp:Panel>
+</nav>
+        </header>
+
+        <main>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+    </form>
+</body>
+</html>
