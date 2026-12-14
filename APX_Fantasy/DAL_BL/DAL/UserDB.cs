@@ -25,7 +25,8 @@ namespace DALBL
             user.LastName = DbDataReader["LastName"].ToString();
             user.ProfilePicture = DbDataReader["ProfilePicture"].ToString();
             user.Gender = DbDataReader["Gender"].ToString();
-
+            string dbTheme = DbDataReader["Theme"].ToString();
+            user.Theme = string.IsNullOrEmpty(dbTheme) ? "light" : dbTheme;
             return user;
         }
 
@@ -66,8 +67,9 @@ namespace DALBL
 
         public int Insert(User user)
         {
-            string sql = $"INSERT INTO UserTBL (UserName, [PassWord], Email, FirstName, LastName, ProfilePicture, Gender) " +
-                         $"VALUES ('{user.UserName}', '{user.PassWord}', '{user.Email}', '{user.FirstName}', '{user.LastName}', '{user.ProfilePicture}', '{user.Gender}')";
+            string themeVal = string.IsNullOrEmpty(user.Theme) ? "light" : user.Theme;
+            string sql = $"INSERT INTO UserTBL (UserName, [PassWord], Email, FirstName, LastName, ProfilePicture, Gender, FavoriteDriver, FavoriteTeam, Theme) " +
+                         $"VALUES ('{user.UserName}', '{user.PassWord}', '{user.Email}', '{user.FirstName}', '{user.LastName}', '{user.ProfilePicture}', '{user.Gender}', '{user.FavoriteDriver}', '{user.FavoriteTeam}', '{themeVal}')";
             int records = SaveChanges(sql);
             user.ID = lastId;
             return records;
@@ -75,6 +77,7 @@ namespace DALBL
 
         public int Update(User user)
         {
+            string themeVal = string.IsNullOrEmpty(user.Theme) ? "light" : user.Theme;
             string sql = $"UPDATE UserTBL SET " +
                          $"UserName = '{user.UserName}', " +
                          $"[PassWord] = '{user.PassWord}', " +
@@ -82,7 +85,10 @@ namespace DALBL
                          $"FirstName = '{user.FirstName}', " +
                          $"LastName = '{user.LastName}', " +
                          $"ProfilePicture = '{user.ProfilePicture}', " +
-                         $"Gender = '{user.Gender}' " +
+                         $"Gender = '{user.Gender}', " +
+                         $"FavoriteDriver = '{user.FavoriteDriver}', " +
+                         $"FavoriteTeam = '{user.FavoriteTeam}', " +
+                         $"Theme = '{themeVal}' " +
                          $"WHERE UserID = {user.ID}";
             return SaveChanges(sql);
         }

@@ -1,15 +1,15 @@
-﻿/* הגדרת משתני צבע - ברירת מחדל: מצב כהה (F1 Dark) */
+﻿/* ברירת מחדל: מצב בהיר (Light Mode) */
 :root {
-    --bg-main: #101014;
-    --bg-surface: #18181F;
-    --bg-surface-hover: #22222B;
-    --text-primary: #FFFFFF;
-    --text-secondary: #A0A0B0;
-    --border-color: #2E2E3A;
     --f1-red: #E10600;
-    --f1-red-hover: #FF1E17;
-    --input-bg: #121217;
-    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --f1-red-hover: #B80500;
+    --bg-main: #F3F4F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F9FAFB;
+    --bg-input: #FFFFFF;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --border-color: #D1D5DB;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 /* משתנים למצב בהיר (F1 Light) - יופעלו ע"י הוספת class="light-theme" ל-body */
@@ -24,6 +24,17 @@ body.light-theme {
     --f1-red-hover: #B80500;
     --input-bg: #F9F9FB;
     --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+/* מצב כהה (Dark Mode) */
+[data-theme="dark"] {
+    --bg-main: #111115;
+    --bg-surface: #1A1A22;
+    --bg-surface-hover: #24242E;
+    --bg-input: #14141A;
+    --text-primary: #F5F5F7;
+    --text-secondary: #A0A0AB;
+    --border-color: #2E2E38;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -294,20 +305,25 @@ body {
 
 .f1-input {
     width: 100%;
-    padding: 12px 14px;
-    background-color: var(--input-bg);
+    padding: 11px 14px;
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
     border: 1px solid var(--border-color);
-    border-radius: 4px;
-    color: var(--text-primary);
-    font-size: 15px;
-    transition: border-color 0.2s;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
 }
 
     .f1-input:focus {
         outline: none;
         border-color: var(--f1-red);
     }
-
+/* כפתורי Outline שיראו בבירור גם במצב בהיר */
+.btn-f1-outline {
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+}
 .validation-msg {
     color: var(--f1-red);
     font-size: 12px;
@@ -440,4 +456,17 @@ a, button, input[type="submit"], input[type="button"],
 .btn-f1, .btn-f1-outline, .f1-nav-btn, .f1-nav-avatar,
 .f1-table td, .f1-input {
     transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+[data-theme="light"] {
+    --bg-main: #F3F4F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F9FAFB;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --border-color: #E5E7EB;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.form-group label {
+    color: var(--text-primary);
+    font-weight: 600;
 }

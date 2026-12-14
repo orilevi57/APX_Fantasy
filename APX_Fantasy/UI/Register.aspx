@@ -78,7 +78,35 @@
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
             </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+    <div class="form-group">
+        <asp:Label ID="lblFavDriver" runat="server" Text="Favorite Driver" AssociatedControlID="ddlFavoriteDriver"></asp:Label>
+        <asp:DropDownList ID="ddlFavoriteDriver" runat="server" CssClass="f1-input">
+            <asp:ListItem Text="-- Select Driver --" Value=""></asp:ListItem>
+            <asp:ListItem Text="Max Verstappen" Value="Max Verstappen"></asp:ListItem>
+            <asp:ListItem Text="Charles Leclerc" Value="Charles Leclerc"></asp:ListItem>
+            <asp:ListItem Text="Lewis Hamilton" Value="Lewis Hamilton"></asp:ListItem>
+            <asp:ListItem Text="Lando Norris" Value="Lando Norris"></asp:ListItem>
+            <asp:ListItem Text="Oscar Piastri" Value="Oscar Piastri"></asp:ListItem>
+            <asp:ListItem Text="George Russell" Value="George Russell"></asp:ListItem>
+            <asp:ListItem Text="Fernando Alonso" Value="Fernando Alonso"></asp:ListItem>
+            <asp:ListItem Text="Carlos Sainz" Value="Carlos Sainz"></asp:ListItem>
+        </asp:DropDownList>
+    </div>
 
+    <div class="form-group">
+        <asp:Label ID="lblFavTeam" runat="server" Text="Favorite Constructor" AssociatedControlID="ddlFavoriteTeam"></asp:Label>
+        <asp:DropDownList ID="ddlFavoriteTeam" runat="server" CssClass="f1-input">
+            <asp:ListItem Text="-- Select Team --" Value=""></asp:ListItem>
+            <asp:ListItem Text="Red Bull Racing" Value="Red Bull Racing"></asp:ListItem>
+            <asp:ListItem Text="Ferrari" Value="Ferrari"></asp:ListItem>
+            <asp:ListItem Text="McLaren" Value="McLaren"></asp:ListItem>
+            <asp:ListItem Text="Mercedes" Value="Mercedes"></asp:ListItem>
+            <asp:ListItem Text="Aston Martin" Value="Aston Martin"></asp:ListItem>
+            <asp:ListItem Text="Williams" Value="Williams"></asp:ListItem>
+        </asp:DropDownList>
+    </div>
+</div>
             <div class="form-group">
                 <asp:Label ID="lblProfilePic" runat="server" Text="Profile Picture (Optional)" AssociatedControlID="fuProfilePicture"></asp:Label>
                 <asp:FileUpload ID="fuProfilePicture" runat="server" CssClass="f1-input" accept=".jpg,.jpeg,.png" />

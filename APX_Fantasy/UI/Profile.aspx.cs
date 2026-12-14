@@ -13,7 +13,6 @@ namespace UI
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // הגנת גישה - רק למשתמש מחובר
             if (Session["User"] == null)
             {
                 Response.Redirect("Login.aspx");
@@ -33,46 +32,60 @@ namespace UI
             lblFullNameTitle.Text = currentUser.FirstName + " " + currentUser.LastName;
             lblUserNameDisplay.Text = currentUser.UserName;
 
+            // מילוי נתוני מצב תצוגה
+            lblViewEmail.Text = currentUser.Email;
+            lblViewGender.Text = currentUser.Gender;
+            lblViewFavDriver.Text = string.IsNullOrEmpty(currentUser.FavoriteDriver) ? "Not selected" : currentUser.FavoriteDriver;
+            lblViewFavTeam.Text = string.IsNullOrEmpty(currentUser.FavoriteTeam) ? "Not selected" : currentUser.FavoriteTeam;
+
+            // מילוי שדות מצב עריכה
             txtFirstName.Text = currentUser.FirstName;
             txtLastName.Text = currentUser.LastName;
             txtEmail.Text = currentUser.Email;
 
             if (ddlGender.Items.FindByValue(currentUser.Gender) != null)
-            {
                 ddlGender.SelectedValue = currentUser.Gender;
-            }
+
+            if (ddlFavoriteDriver.Items.FindByValue(currentUser.FavoriteDriver) != null)
+                ddlFavoriteDriver.SelectedValue = currentUser.FavoriteDriver;
+
+            if (ddlFavoriteTeam.Items.FindByValue(currentUser.FavoriteTeam) != null)
+                ddlFavoriteTeam.SelectedValue = currentUser.FavoriteTeam;
 
             if (!string.IsNullOrEmpty(currentUser.ProfilePicture))
-            {
                 imgProfileLarge.ImageUrl = ResolveUrl("~/" + currentUser.ProfilePicture);
-            }
             else
-            {
                 imgProfileLarge.ImageUrl = ResolveUrl("~/Images/ProfileImages/default-driver.png");
-            }
+
+            if (ddlTheme.Items.FindByValue(currentUser.Theme) != null)
+                ddlTheme.SelectedValue = currentUser.Theme;
+            else
+                ddlTheme.SelectedValue = "light";
+        }
+
+        protected void btnEnterEdit_Click(object sender, EventArgs e)
+        {
+            lblStatus.Text = "";
+            pnlViewMode.Visible = false;
+            pnlEditMode.Visible = true;
+            btnEnterEdit.Visible = false;
+        }
+
+        protected void btnCancelEdit_Click(object sender, EventArgs e)
+        {
+            LoadUserProfile();
+            pnlEditMode.Visible = false;
+            pnlViewMode.Visible = true;
+            btnEnterEdit.Visible = true;
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid)
-            {
-                return;
-            }
+            if (!Page.IsValid) return;
 
             User currentUser = (User)Session["User"];
+            string newProfilePic = currentUser.ProfilePicture;
 
-            currentUser.FirstName = txtFirstName.Text.Trim();
-            currentUser.LastName = txtLastName.Text.Trim();
-            currentUser.Email = txtEmail.Text.Trim();
-            currentUser.Gender = ddlGender.SelectedValue;
-
-            // עדכון סיסמה רק אם המשתמש הזין סיסמה חדשה
-            if (!string.IsNullOrEmpty(txtNewPassword.Text))
-            {
-                currentUser.PassWord = txtNewPassword.Text;
-            }
-
-            // עדכון תמונת פרופיל אם הועלה קובץ חדש
             if (fuProfilePicture.HasFile)
             {
                 string extension = Path.GetExtension(fuProfilePicture.FileName).ToLower();
@@ -80,14 +93,11 @@ namespace UI
                 {
                     string folderPath = Server.MapPath("~/Images/ProfileImages/");
                     if (!Directory.Exists(folderPath))
-                    {
                         Directory.CreateDirectory(folderPath);
-                    }
 
                     string uniqueFileName = Guid.NewGuid().ToString() + extension;
                     fuProfilePicture.SaveAs(Path.Combine(folderPath, uniqueFileName));
-
-                    currentUser.ProfilePicture = "Images/ProfileImages/" + uniqueFileName;
+                    newProfilePic = "Images/ProfileImages/" + uniqueFileName;
                 }
                 else
                 {
@@ -97,19 +107,36 @@ namespace UI
                 }
             }
 
+            User updatedUser = new User(
+                currentUser.ID,
+                currentUser.UserName,
+                string.IsNullOrEmpty(txtNewPassword.Text) ? currentUser.PassWord : txtNewPassword.Text,
+                txtEmail.Text.Trim(),
+                txtFirstName.Text.Trim(),
+                txtLastName.Text.Trim(),
+                newProfilePic,
+                ddlGender.SelectedValue,
+                ddlFavoriteDriver.SelectedValue,
+                ddlFavoriteTeam.SelectedValue,
+                ddlTheme.SelectedValue
+            );
+
             UserDB userDb = new UserDB();
-            int rowsAffected = userDb.Update(currentUser);
+            int rowsAffected = userDb.Update(updatedUser);
 
             if (rowsAffected > 0)
             {
-                // עדכון ה-Session ורענון הדף כדי שגם ה-Navbar יתעדכן מיד
-                Session["User"] = currentUser;
+                Session["User"] = updatedUser;
                 LoadUserProfile();
+
                 Site1 master = this.Master as Site1;
                 if (master != null)
-                {
                     master.RefreshNavbar();
-                }
+
+                pnlEditMode.Visible = false;
+                pnlViewMode.Visible = true;
+                btnEnterEdit.Visible = true;
+
                 lblStatus.CssClass = "success-msg";
                 lblStatus.Text = "Profile updated successfully.";
             }

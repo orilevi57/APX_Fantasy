@@ -1,11 +1,7 @@
-﻿using DALBL;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using DALBL;
 
 namespace UI
 {
@@ -34,6 +30,8 @@ namespace UI
             string userName = txtUserName.Text.Trim();
             string email = txtEmail.Text.Trim();
             string gender = ddlGender.SelectedValue;
+            string favoriteDriver = ddlFavoriteDriver.SelectedValue;
+            string favoriteTeam = ddlFavoriteTeam.SelectedValue;
             string password = txtPassword.Text;
 
             UserDB userDb = new UserDB();
@@ -50,7 +48,7 @@ namespace UI
             }
 
             // טיפול בהעלאת תמונת פרופיל לתיקייה מקומית
-            string profilePicPath = "Images/ProfileImages/default-driver.png"; // תמונת ברירת מחדל
+            string profilePicPath = "Images/ProfileImages/default-driver.png";
 
             if (fuProfilePicture.HasFile)
             {
@@ -63,7 +61,6 @@ namespace UI
                         Directory.CreateDirectory(folderPath);
                     }
 
-                    // יצירת שם קובץ ייחודי כדי למנוע דריסת תמונות של משתמשים אחרים
                     string uniqueFileName = Guid.NewGuid().ToString() + extension;
                     fuProfilePicture.SaveAs(Path.Combine(folderPath, uniqueFileName));
 
@@ -76,8 +73,19 @@ namespace UI
                 }
             }
 
-            // יצירת עצם המשתמש החדש עם כל התכונות והכנסתו למסד הנתונים
-            User newUser = new User(userName, password, email, firstName, lastName, profilePicPath, gender);
+            // יצירת עצם המשתמש החדש כולל הנהג והקבוצה המועדפת
+            User newUser = new User(
+                userName,
+                password,
+                email,
+                firstName,
+                lastName,
+                profilePicPath,
+                gender,
+                favoriteDriver,
+                favoriteTeam
+            );
+
             int rowsAffected = userDb.Insert(newUser);
 
             if (rowsAffected > 0)
@@ -92,6 +100,3 @@ namespace UI
         }
     }
 }
-
-
-

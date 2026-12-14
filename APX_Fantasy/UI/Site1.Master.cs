@@ -41,10 +41,13 @@ namespace UI
                 pnlGuest.Visible = true;
                 pnlLoggedIn.Visible = false;
             }
+
+            bodyTag.Attributes["data-theme"] = CurrentTheme;
             RefreshNavbar();//בשביל עדכון תמונת פרופיל
         }
         public void RefreshNavbar()
         {
+            bodyTag.Attributes["data-theme"] = CurrentTheme;
             if (Session["User"] != null)
             {
                 User currentUser = (User)Session["User"];
@@ -64,6 +67,18 @@ namespace UI
             {
                 pnlGuest.Visible = true;
                 pnlLoggedIn.Visible = false;
+            }
+        }
+        public string CurrentTheme
+        {
+            get
+            {
+                if (Session["User"] != null)
+                {
+                    User u = (User)Session["User"];
+                    return string.IsNullOrEmpty(u.Theme) ? "light" : u.Theme;
+                }
+                return "light"; // ברירת מחדל לאורחים
             }
         }
     }

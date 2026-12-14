@@ -1,7 +1,7 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="UI.Site1" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="<%= CurrentTheme %>" id="htmlTag">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body>
+<body  data-theme="<%= CurrentTheme %>" runat="server" id="bodyTag">
     <form id="form1" runat="server">
         <header class="f1-navbar">
             <a href="Default.aspx" class="f1-logo">APX FANTASY</a>
@@ -37,5 +37,19 @@
             </asp:ContentPlaceHolder>
         </main>
     </form>
+    <script>
+    // טעינת ערכת הנושא השמורה מיד עם פתיחת כל עמוד באתר
+    (function () {
+        const savedTheme = localStorage.getItem('f1-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+
+    function toggleSiteTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('f1-theme', next);
+    }
+</script>
 </body>
 </html>
