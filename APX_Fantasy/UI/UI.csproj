@@ -74,6 +74,7 @@
     <Content Include="css\style.css" />
     <Content Include="Default.aspx" />
     <Content Include="Login.aspx" />
+    <Content Include="MyTeam.aspx" />
     <Content Include="Profile.aspx" />
     <Content Include="Register.aspx" />
     <Content Include="Web.config" />
@@ -92,6 +93,13 @@
     </Compile>
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyTeam.aspx.cs">
+      <DependentUpon>MyTeam.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MyTeam.aspx.designer.cs">
+      <DependentUpon>MyTeam.aspx</DependentUpon>
     </Compile>
     <Compile Include="Profile.aspx.cs">
       <DependentUpon>Profile.aspx</DependentUpon>
